@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API = "/api/events";
+const API_BASE = import.meta.env.VITE_API_URL || "";
+const API = `${API_BASE}/api/events`;
 
 const getAllEvents = async () => {
   const response = await axios.get(API);
@@ -33,11 +34,4 @@ const deleteEvent = async (id, token) => {
   return response.data;
 };
 
-const getMyEvents = async (token) => {
-  const response = await axios.get(`${API}/organizer/my`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  return response.data;
-};
-
-export default { getAllEvents, getEventById, getMyEvents, createEvent, updateEvent, deleteEvent };
+export default { getAllEvents, getEventById, createEvent, updateEvent, deleteEvent };

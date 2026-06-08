@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API = "/api/auth";
+const API_BASE = import.meta.env.VITE_API_URL || "";
+const API = `${API_BASE}/api/auth`;
 
 const register = async (userData) => {
   const response = await axios.post(`${API}/register`, userData);
